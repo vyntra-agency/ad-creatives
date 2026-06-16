@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYNTRA — Creativos para Ads</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #060f1f;
+  font-family: 'Inter', sans-serif;
+  padding: 40px 20px;
+  color: #fff;
+}
+
+/* ─── LAYOUT ─── */
+.page-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #6BA8F5;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+h1.page-h {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 6px;
+}
+p.page-sub {
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 32px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* ─── AD CARD WRAPPER ─── */
+.ad-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ad-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #6BA8F5;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding-left: 4px;
+}
+
+/* ─── THE AD ITSELF (1080×1080 → displayed at 520px) ─── */
+.ad {
+  width: 520px;
+  height: 520px;
+  background: #0D1F40;
+  border-radius: 12px;
+  padding: 40px 40px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle noise overlay */
+.ad::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+/* ─── AD TOP BAR ─── */
+.ad-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.ad-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #6BA8F5;
+  letter-spacing: 1px;
+}
+.ad-wordmark {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+}
+
+/* ─── HEADLINE AREA ─── */
+.ad-headline {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 0;
+}
+.ad-headline h2 {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.ad-headline h2 em {
+  font-style: normal;
+  color: #2563EB;
+}
+.ad-headline p {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+  max-width: 88%;
+}
+
+/* ─── FEATURE ROWS ─── */
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0;
+}
+.feat-row {
+  background: rgba(255,255,255,0.04);
+  border-left: 2px solid #2563EB;
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.feat-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.feat-icon {
+  font-size: 18px;
+  width: 28px;
+  text-align: center;
+}
+.feat-text {}
+.feat-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.2;
+}
+.feat-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 2px;
+}
+.feat-pill {
+  background: #2563EB;
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+/* ─── STAT BIG ─── */
+.stat-big {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+.stat-number {
+  font-size: 120px;
+  font-weight: 900;
+  line-height: 1;
+  color: #2563EB;
+  letter-spacing: -4px;
+}
+.stat-label {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  margin-top: 8px;
+  line-height: 1.3;
+}
+.stat-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  margin-top: 10px;
+  line-height: 1.6;
+  max-width: 82%;
+}
+
+/* ─── SINGLE STATEMENT ─── */
+.statement {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.statement h2 {
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.statement h2 em { font-style: normal; color: #2563EB; }
+.statement p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  max-width: 85%;
+}
+.statement .divider {
+  width: 40px;
+  height: 2px;
+  background: #2563EB;
+  margin: 18px 0;
+}
+
+/* ─── QUESTION FORMAT ─── */
+.question h2 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  margin-bottom: 18px;
+}
+.question h2 em { font-style: normal; color: #2563EB; }
+.question p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  max-width: 90%;
+  margin-bottom: 16px;
+}
+
+/* ─── CHECK LIST ─── */
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 6px 0;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+  font-weight: 500;
+}
+.check-item::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #2563EB;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ─── BOTTOM BAR ─── */
+.ad-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 16px;
+  margin-top: 6px;
+}
+.ad-bottom-quote {
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  font-style: italic;
+}
+.ad-bottom-handle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #2563EB;
+  font-weight: 500;
+}
+
+/* ─── COBALTO BACKGROUND VARIANT ─── */
+.ad.cobalto {
+  background: #1d4ed8;
+}
+.ad.cobalto .ad-wordmark { color: rgba(255,255,255,0.5); }
+.ad.cobalto .feat-row { background: rgba(0,0,0,0.2); border-left-color: #fff; }
+.ad.cobalto .ad-bottom { border-top-color: rgba(255,255,255,0.15); }
+
+/* ─── ARENA BACKGROUND VARIANT ─── */
+.ad.arena {
+  background: #F1EFE8;
+}
+.ad.arena .ad-tag { color: #2563EB; }
+.ad.arena .ad-wordmark { color: rgba(13,31,64,0.5); }
+.ad.arena .ad-headline h2 { color: #0D1F40; }
+.ad.arena .ad-headline p { color: rgba(13,31,64,0.6); }
+.ad.arena .ad-bottom { border-top-color: rgba(13,31,64,0.12); }
+.ad.arena .ad-bottom-quote { color: rgba(13,31,64,0.4); }
+.ad.arena .stat-number { color: #0D1F40; }
+.ad.arena .stat-label { color: #0D1F40; }
+.ad.arena .stat-sub { color: rgba(13,31,64,0.55); }
+.ad.arena .statement h2 { color: #0D1F40; }
+.ad.arena .statement p { color: rgba(13,31,64,0.6); }
+.ad.arena .statement .divider { background: #2563EB; }
+.ad.arena .feat-row { background: rgba(13,31,64,0.07); }
+.ad.arena .feat-title { color: #0D1F40; }
+.ad.arena .feat-sub { color: rgba(13,31,64,0.5); }
+.ad.arena .check-item { color: rgba(13,31,64,0.85); }
+.ad.arena .question h2 { color: #0D1F40; }
+.ad.arena .question p { color: rgba(13,31,64,0.65); }
+
+/* ─── COBALTO ACCENT BADGE ─── */
+.accent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(37,99,235,0.15);
+  border: 1px solid rgba(37,99,235,0.3);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 11px;
+  color: #6BA8F5;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+.accent-badge .dot { width: 5px; height: 5px; background: #2563EB; border-radius: 50%; }
+
+/* ─── DOWNLOAD HINT ─── */
+.download-hint {
+  margin-top: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #4b5563;
+  text-align: center;
+}
+
+/* ─── DOWNLOAD BUTTON ─── */
+.btn-download {
+  margin-top: 10px;
+  width: 100%;
+  background: #0D1F40;
+  border: 1px solid #2563EB;
+  color: #6BA8F5;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 9px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+  text-align: center;
+}
+.btn-download:hover { background: #2563EB; color: #fff; }
+.btn-download.loading { opacity: .6; cursor: wait; }
+.btn-download.done { background: #16a34a; border-color: #16a34a; color: #fff; }
+
+/* Print / export */
+@media print {
+  body { background: transparent; }
+  .ad-label, .download-hint { display: none; }
+}
+</style>
+</head>
+<body>
+
+<p class="page-label">// vyntra · creativos para meta ads</p>
+<h1 class="page-h">Ad Creatives · CUU + El Paso</h1>
+<p class="page-sub">Haz screenshot de cada diseño (Ctrl+Shift+S o herramienta de recorte) · Sube directo a Meta Ads Manager</p>
+
+<div class="grid">
+
+  <!-- ══════════════════════════════════════════════
+       CONCEPTO A — CAPTACIÓN — "Tu competencia"
+       ══════════════════════════════════════════════ -->
+  <div class="ad-wrap">
+    <div class="ad-label">// concepto A · captación · dolor / competencia</div>
+    <div class="ad">
+      <div class="ad-top">
+        <span class="ad-tag">// presencia digital</span>
+        <span class="ad-wordmark">VYNTRA</span>
+      </div>
+      <div class="ad-headline">
+        <div class="accent-badge"><span class="dot"></span> Chihuahua · El Paso</div>
+        <h2>Tu competencia<br>ya está en <em>Instagram.</em></h2>
+        <p>Mientras lees esto, otros negocios en tu ciudad ya aparecen en el feed de tus clientes potenciales — con estrategia y con datos.</p>
+      </div>
+      <div class="features">
+        <div class="feat-row">
+          <div class="feat-left">
+            <span class="feat-icon">📊</span>
+            <div class="feat-text">
+              <div class="feat-title">Evaluamos tu cuenta con IA</div>
+              <div class="feat-sub">Redes, anuncios y competencia local — en 48 hrs.</div>
+            </div>
+          </div>
+          <span class="feat-pill">GRATIS</span>
+        </div>
+        <div class="feat-row">
+          <div class="feat-left">
+            <span class="feat-icon">🎯</span>
+            <div class="feat-text">
+              <div class="feat-title">Solo trabajamos donde hay retorno</div>
+              <div class="feat-sub">Si no hay terreno, te lo decimos con datos.</div>
+            </div>
+          </div>
+          <span class="feat-pill">DATOS</span>
+        </div>
+      </div>
+      <div class="ad-bottom">
+        <span class="ad-bottom-quote">"Tu inversión, guiada por inteligencia real."</span>
+        <span class="ad-bottom-handle">@vyntra.ex</span>
+      </div>
+    </div>
+    <button class="btn-download" onclick="downloadAd(this, 'VYNTRA_Concepto_A')">⬇ Descargar PNG — Concepto A</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       CONCEPTO B — CAPTACIÓN — "Con IA"
+       ══════════════════════════════════════════════ -->
+  <div class="ad-wrap">
+    <div class="ad-label">// concepto B · captación · prueba con IA</div>
+    <div class="ad">
+      <div class="ad-top">
+        <span class="ad-tag">// caso real · renov'arch</span>
+        <span class="ad-wordmark">VYNTRA</span>
+      </div>
+      <div class="ad-headline">
+        <div class="accent-badge"><span class="dot"></span> Construido con IA</div>
+        <h2>Esto lo hicimos<br>en <em>72 horas.</em></h2>
+        <p>Galería de proyectos, planos SVG interactivos y animaciones — para una constructora en Chihuahua. Con IA, no con agencia tradicional.</p>
+      </div>
+      <div class="features">
+        <div class="feat-row">
+          <div class="feat-left">
+            <span class="feat-icon">🧠</span>
+            <div class="feat-text">
+              <div class="feat-title">Nexo IA — Agente de atención</div>
+              <div class="feat-sub">Responde, califica y convierte leads 24/7.</div>
+            </div>
+          </div>
+          <span class="feat-pill">IA</span>
+        </div>
+        <div class="feat-row">
+          <div class="feat-left">
+            <span class="feat-icon">📈</span>
+            <div class="feat-text">
+              <div class="feat-title">Media Buying estratégico</div>
+              <div class="feat-sub">Campañas optimizadas por IA para máximo ROI.</div>
+            </div>
+          </div>
+          <span class="feat-pill">ROI</span>
+        </div>
+      </div>
+      <div class="ad-bottom">
+        <span class="ad-bottom-quote">"Tu inversión, guiada por inteligencia real."</span>
+        <span class="ad-bottom-handle">@vyntra.ex</span>
+      </div>
+    </div>
+    <button class="btn-download" onclick="downloadAd(this, 'VYNTRA_Concepto_B')">⬇ Descargar PNG — Concepto B</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       CONCEPTO C — CAPTACIÓN — "¿Califica?"
+       ══════════════════════════════════════════════ -->
+  <div class="ad-wrap">
+    <div class="ad-label">// concepto C · captación · oferta directa · control</div>
+    <div class="ad">
+      <div class="ad-top">
+        <span class="ad-tag">// evaluación de cuenta</span>
+        <span class="ad-wordmark">VYNTRA</span>
+      </div>
+      <div class="ad-headline question">
+        <h2>¿Tu negocio <em>califica</em><br>para trabajar<br>con VYNTRA?</h2>
+        <p>No aceptamos cualquier cuenta. Solo trabajamos donde los números dicen que hay retorno real.</p>
+        <div class="check-list">
+          <div class="check-item">Revisamos tus redes y anuncios actuales</div>
+          <div class="check-item">Te comparamos contra tu competencia local</div>
+          <div class="check-item">Resultados en 48 horas · Cupo limitado por semana</div>
+        </div>
+      </div>
+      <div class="ad-bottom">
+        <span class="ad-bottom-quote">"Tu inversión, guiada por inteligencia real."</span>
+        <span class="ad-bottom-handle">@vyntra.ex</span>
+      </div>
+    </div>
+    <button class="btn-download" onclick="downloadAd(this, 'VYNTRA_Concepto_C')">⬇ Descargar PNG — Concepto C</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       R1 — RECONOCIMIENTO — "No trabajamos con todos"
+       ══════════════════════════════════════════════ -->
+  <div class="ad-wrap">
+    <div class="ad-label">// R1 · reconocimiento · posicionamiento de marca</div>
+    <div class="ad">
+      <div class="ad-top">
+        <span class="ad-tag">// posicionamiento</span>
+        <span class="ad-wordmark">VYNTRA</span>
+      </div>
+      <div class="statement">
+        <h2>No trabajamos<br>con <em>todos.</em></h2>
+        <div class="divider"></div>
+        <p>Evaluamos cada cuenta antes de aceptarla. No todos los negocios tienen terreno para crecer con publicidad — y si no lo hay, te lo decimos.</p>
+        <p style="margin-top:12px;">Eso es lo que separa gestión real de gestión de rutina.</p>
+      </div>
+      <div class="ad-bottom">
+        <span class="ad-bottom-quote">"Tu inversión, guiada por inteligencia real."</span>
+        <span class="ad-bottom-handle">@vyntra.ex</span>
+      </div>
+    </div>
+    <button class="btn-download" onclick="downloadAd(this, 'VYNTRA_R1_Reconocimiento')">⬇ Descargar PNG — R1 Reconocimiento</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       S2 — SEGUIDORES — Dato "80%"
+       ══════════════════════════════════════════════ -->
+  <div class="ad-wrap">
+    <div class="ad-label">// S2 · seguidores · dato impactante</div>
+    <div class="ad arena">
+      <div class="ad-top">
+        <span class="ad-tag">// dato real</span>
+        <span class="ad-wordmark">VYNTRA</span>
+      </div>
+      <div class="stat-big">
+        <div class="stat-number">80<span style="font-size:60px;color:#2563EB">%</span></div>
+        <div class="stat-label">del presupuesto publicitario<br>se pierde sin saberlo.</div>
+        <div class="stat-sub">En la mayoría de negocios locales los anuncios corren solos — sin análisis, sin ajustes, sin saber qué funciona.</div>
+      </div>
+      <div class="ad-bottom">
+        <span class="ad-bottom-quote" style="color:rgba(13,31,64,0.4);">Síguenos — análisis reales cada semana.</span>
+        <span class="ad-bottom-handle">@vyntra.ex</span>
+      </div>
+    </div>
+    <button class="btn-download" onclick="downloadAd(this, 'VYNTRA_S2_80pct')">⬇ Descargar PNG — S2 Dato 80%</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       S1 SLIDE 1 — CARRUSEL PORTADA
+       ══════════════════════════════════════════════ -->
+  <div class="ad-wrap">
+    <div class="ad-label">// S1 slide 1/5 · carrusel educativo · portada</div>
+    <div class="ad cobalto">
+      <div class="ad-top">
+        <span class="ad-tag" style="color:rgba(255,255,255,0.6);">// análisis de mercado</span>
+        <span class="ad-wordmark" style="color:rgba(255,255,255,0.6);">VYNTRA</span>
+      </div>
+      <div class="statement">
+        <h2 style="font-size:36px;color:#fff;">3 señales de que tu publicidad está <em style="color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,0.4);">tirando dinero.</em></h2>
+        <div class="divider" style="background:rgba(255,255,255,0.4);"></div>
+        <p style="color:rgba(255,255,255,0.75);">¿Tu presupuesto de Meta o Google está produciendo resultados medibles? Desliza y descúbrelo.</p>
+      </div>
+      <div class="ad-bottom" style="border-top-color:rgba(255,255,255,0.2);">
+        <span class="ad-bottom-quote" style="color:rgba(255,255,255,0.45);">Desliza →</span>
+        <span class="ad-bottom-handle" style="color:rgba(255,255,255,0.7);">@vyntra.ex</span>
+      </div>
+    </div>
+    <button class="btn-download" onclick="downloadAd(this, 'VYNTRA_S1_Slide1_Portada')">⬇ Descargar PNG — Slide 1 Portada</button>
+  </div>
+
+  <!-- S1 SLIDE 2 -->
+  <div class="ad-wrap">
+    <div class="ad-label">// S1 slide 2/5 · señal 01</div>
+    <div class="ad">
+      <div class="ad-top">
+        <span class="ad-tag">// señal 01 · inactividad</span>
+        <span class="ad-wordmark">VYNTRA</span>
+      </div>
+      <div class="statement">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6BA8F5;letter-spacing:1px;margin-bottom:16px;">SEÑAL 01 / 03</div>
+        <h2 style="font-size:30px;">Tu anuncio lleva semanas<br>sin <em>cambios.</em></h2>
+        <div class="divider"></div>
+        <p>No porque esté funcionando — sino porque nadie lo está revisando. Un anuncio sin análisis semanal es dinero corriendo en piloto automático.</p>
+        <p style="margin-top:12px;font-size:12px;color:rgba(255,255,255,0.45);">Los mejores resultados requieren ajustes cada 7-14 días basados en datos reales, no intuición.</p>
+      </div>
+      <div class="ad-bottom">
+        <span class="ad-bottom-quote">2 de 5 →</span>
+        <span class="ad-bottom-handle">@vyntra.ex</span>
+      </div>
+    </div>
+    <button class="btn-download" onclick="downloadAd(this, 'VYNTRA_S1_Slide2_Senal01')">⬇ Descargar PNG — Slide 2 Señal 01</button>
+  </div>
+
+  <!-- S1 SLIDE 3 -->
+  <div class="ad-wrap">
+    <div class="ad-label">// S1 slide 3/5 · señal 02</div>
+    <div class="ad">
+      <div class="ad-top">
+        <span class="ad-tag">// señal 02 · sin métricas</span>
+        <span class="ad-wordmark">VYNTRA</span>
+      </div>
+      <div class="statement">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6BA8F5;letter-spacing:1px;margin-bottom:16px;">SEÑAL 02 / 03</div>
+        <h2 style="font-size:30px;">No sabes cuánto cuesta<br>conseguir un <em>cliente.</em></h2>
+        <div class="divider"></div>
+        <p>Si no puedes responder eso en 5 segundos, no estás midiendo. Y si no mides, no puedes decidir cuánto invertir ni cuándo escalar.</p>
+        <div class="feat-row" style="margin-top:16px;">
+          <div class="feat-left">
+            <span class="feat-icon">📉</span>
+            <div class="feat-text">
+              <div class="feat-title">Costo por cliente = métrica base</div>
+              <div class="feat-sub">Sin ella, todas las decisiones son intuición.</div>
+            </div>
+          </div>
+          <span class="feat-pill">KPI</span>
+        </div>
+      </div>
+      <div class="ad-bottom">
+        <span class="ad-bottom-quote">3 de 5 →</span>
+        <span class="ad-bottom-handle">@vyntra.ex</span>
+      </div>
+    </div>
+    <button class="btn-download" onclick="downloadAd(this, 'VYNTRA_S1_Slide3_Senal02')">⬇ Descargar PNG — Slide 3 Señal 02</button>
+  </div>
+
+  <!-- S1 SLIDE 4 -->
+  <div class="ad-wrap">
+    <div class="ad-label">// S1 slide 4/5 · señal 03</div>
+    <div class="ad">
+      <div class="ad-top">
+        <span class="ad-tag">// señal 03 · visibilidad</span>
+        <span class="ad-wordmark">VYNTRA</span>
+      </div>
+      <div class="statement">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6BA8F5;letter-spacing:1px;margin-bottom:16px;">SEÑAL 03 / 03</div>
+        <h2 style="font-size:30px;">Tu competencia aparece<br>antes que tú en <em>Instagram.</em></h2>
+        <div class="divider"></div>
+        <p>Eso no es suerte. Es estrategia más presupuesto bien colocado. La visibilidad local se trabaja — no llega sola.</p>
+        <div class="feat-row" style="margin-top:16px;">
+          <div class="feat-left">
+            <span class="feat-icon">🔍</span>
+            <div class="feat-text">
+              <div class="feat-title">Análisis de competencia local con IA</div>
+              <div class="feat-sub">Sabemos dónde están ganando y cómo superarlos.</div>
+            </div>
+          </div>
+          <span class="feat-pill">IA</span>
+        </div>
+      </div>
+      <div class="ad-bottom">
+        <span class="ad-bottom-quote">4 de 5 →</span>
+        <span class="ad-bottom-handle">@vyntra.ex</span>
+      </div>
+    </div>
+    <button class="btn-download" onclick="downloadAd(this, 'VYNTRA_S1_Slide4_Senal03')">⬇ Descargar PNG — Slide 4 Señal 03</button>
+  </div>
+
+  <!-- S1 SLIDE 5 — CTA -->
+  <div class="ad-wrap">
+    <div class="ad-label">// S1 slide 5/5 · CTA · síguenos</div>
+    <div class="ad">
+      <div class="ad-top">
+        <span class="ad-tag">// ¿qué sigue?</span>
+        <span class="ad-wordmark">VYNTRA</span>
+      </div>
+      <div class="statement">
+        <h2 style="font-size:32px;">¿Cuántas de estas<br>señales <em>aplican</em><br>para tu negocio?</h2>
+        <div class="divider"></div>
+        <p>Si una o más suenan conocidas, hay trabajo por hacer.</p>
+        <p style="margin-top:14px;">Síguenos — cada semana publicamos análisis reales de presencia digital en negocios de Chihuahua y El Paso.</p>
+        <div class="feat-row" style="margin-top:20px;">
+          <div class="feat-left">
+            <span class="feat-icon">📲</span>
+            <div class="feat-text">
+              <div class="feat-title">Evaluación de cuenta · cupo limitado</div>
+              <div class="feat-sub">Escríbenos si quieres que revisemos la tuya.</div>
+            </div>
+          </div>
+          <span class="feat-pill">FREE</span>
+        </div>
+      </div>
+      <div class="ad-bottom">
+        <span class="ad-bottom-quote">"Tu inversión, guiada por inteligencia real."</span>
+        <span class="ad-bottom-handle">@vyntra.ex</span>
+      </div>
+    </div>
+    <button class="btn-download" onclick="downloadAd(this, 'VYNTRA_S1_Slide5_CTA')">⬇ Descargar PNG — Slide 5 CTA</button>
+  </div>
+
+</div><!-- /grid -->
+
+<p style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:#374151;margin:48px 0 8px;">
+  // instrucciones de exportación
+</p>
+<p style="text-align:center;font-size:12px;color:#4b5563;margin-bottom:48px;line-height:1.7;">
+  Abre este archivo en Chrome · Usa la herramienta de recorte de Windows (Win+Shift+S) para capturar cada bloque de ad individualmente<br>
+  O bien: haz zoom al 100% · F11 pantalla completa · recorta cada diseño<br>
+  Tamaño objetivo: <strong style="color:#6BA8F5;">1080 × 1080 px</strong> para feed · <strong style="color:#6BA8F5;">1080 × 1920 px</strong> para stories (tomar el de reconocimiento y ampliar verticalmente en Canva)
+</p>
+
+
+<!-- ─── HTML2CANVAS ─── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<!-- ─── EDIT MODE TOOLBAR ─── -->
+<div id="edit-toolbar" style="
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: #0D1F40; border: 1px solid #2563EB; border-radius: 12px;
+  padding: 10px 20px; display: flex; align-items: center; gap: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5); z-index: 9999;
+  font-family: 'Inter', sans-serif;
+">
+  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6BA8F5;">// modo edición</span>
+  <button id="btn-edit" onclick="toggleEdit()" style="
+    background: #2563EB; color: #fff; border: none; border-radius: 6px;
+    padding: 7px 18px; font-size: 12px; font-weight: 600; cursor: pointer;
+    font-family: 'Inter', sans-serif;
+  ">✏️ Activar edición</button>
+  <button onclick="window.print()" style="
+    background: transparent; color: #6BA8F5; border: 1px solid #2563EB;
+    border-radius: 6px; padding: 7px 14px; font-size: 12px; cursor: pointer;
+    font-family: 'Inter', sans-serif;
+  ">🖨 Imprimir / PDF</button>
+  <span id="edit-status" style="font-size:11px;color:#4b5563;">Edición desactivada</span>
+</div>
+
+<script>
+// ─── DOWNLOAD FUNCTION ───────────────────────────────────────────
+async function downloadAd(btn, filename) {
+  const wrap = btn.closest('.ad-wrap');
+  const adEl = wrap.querySelector('.ad');
+  if (!adEl) return;
+
+  const original = btn.textContent;
+  btn.textContent = '⏳ Generando...';
+  btn.classList.add('loading');
+
+  try {
+    // Disable edit mode temporarily for clean export
+    adEl.querySelectorAll('[contenteditable]').forEach(el => {
+      el.dataset.wasEditable = el.contentEditable;
+      el.contentEditable = 'false';
+      el.style.outline = '';
+    });
+
+    const canvas = await html2canvas(adEl, {
+      scale: 2,
+      useCORS: true,
+      allowTaint: false,
+      backgroundColor: null,
+      logging: false,
+      width: adEl.offsetWidth,
+      height: adEl.offsetHeight
+    });
+
+    // Restore editability
+    adEl.querySelectorAll('[data-was-editable]').forEach(el => {
+      if (el.dataset.wasEditable === 'true') {
+        el.contentEditable = 'true';
+        if (editMode) el.style.outline = '1px dashed rgba(37,99,235,0.5)';
+      }
+      delete el.dataset.wasEditable;
+    });
+
+    const link = document.createElement('a');
+    link.download = filename + '.png';
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click();
+
+    btn.textContent = '✅ Descargado';
+    btn.classList.remove('loading');
+    btn.classList.add('done');
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.classList.remove('done');
+    }, 2500);
+
+  } catch (err) {
+    btn.textContent = '❌ Error — intenta de nuevo';
+    btn.classList.remove('loading');
+    setTimeout(() => { btn.textContent = original; }, 2500);
+    console.error(err);
+  }
+}
+
+let editMode = false;
+const editableSelectors = [
+  '.ad-tag', '.ad-headline h2', '.ad-headline p',
+  '.feat-title', '.feat-sub', '.feat-pill',
+  '.statement h2', '.statement p',
+  '.stat-number', '.stat-label', '.stat-sub',
+  '.question h2', '.question p',
+  '.check-item',
+  '.accent-badge',
+  '.ad-bottom-quote', '.ad-bottom-handle',
+  '.ad-label-text', '.page-label', 'h1.page-h', 'p.page-sub',
+  '.slide-num', '.slide-title', '.slide-body'
+];
+
+function toggleEdit() {
+  editMode = !editMode;
+  const btn = document.getElementById('btn-edit');
+  const status = document.getElementById('edit-status');
+
+  document.querySelectorAll(editableSelectors.join(',')).forEach(el => {
+    el.contentEditable = editMode ? 'true' : 'false';
+    if (editMode) {
+      el.style.outline = '1px dashed rgba(37,99,235,0.5)';
+      el.style.borderRadius = '3px';
+      el.style.cursor = 'text';
+    } else {
+      el.style.outline = '';
+      el.style.cursor = '';
+    }
+  });
+
+  if (editMode) {
+    btn.textContent = '🔒 Desactivar edición';
+    btn.style.background = '#16a34a';
+    status.textContent = 'Haz clic en cualquier texto para editarlo';
+    status.style.color = '#6BA8F5';
+  } else {
+    btn.textContent = '✏️ Activar edición';
+    btn.style.background = '#2563EB';
+    status.textContent = 'Edición desactivada';
+    status.style.color = '#4b5563';
+  }
+}
+
+// Hide toolbar when printing
+window.addEventListener('beforeprint', () => {
+  document.getElementById('edit-toolbar').style.display = 'none';
+  // disable edit mode for clean print
+  document.querySelectorAll(editableSelectors.join(',')).forEach(el => {
+    el.contentEditable = 'false';
+    el.style.outline = '';
+  });
+});
+window.addEventListener('afterprint', () => {
+  document.getElementById('edit-toolbar').style.display = 'flex';
+});
+</script>
+
+</body>
+</html>
